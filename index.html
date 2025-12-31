@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أبو يزن ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Amiri:wght@700&display=swap');
+        
+        body {
+            margin: 0; padding: 0; background: #000; color: white;
+            font-family: 'Cairo', sans-serif; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; min-height: 100vh;
+        }
+
+        /* 1. واجهة الدخول */
+        #login-screen {
+            text-align: center; background: rgba(15, 15, 15, 0.98);
+            padding: 40px; border-radius: 30px; border: 2px solid #ff0000;
+            width: 85%; max-width: 400px; z-index: 3000; position: relative;
+        }
+        .input-box {
+            width: 100%; padding: 15px; margin: 25px 0; border-radius: 15px;
+            border: 2px solid #ff0000; background: #fff; color: #000;
+            font-size: 1.4rem; text-align: center; box-sizing: border-box;
+        }
+        .btn-enter {
+            background: #ff0000; color: white; border: none; padding: 15px 50px;
+            border-radius: 50px; font-size: 1.3rem; cursor: pointer; width: 100%; font-weight: bold;
+        }
+
+        /* 2. شاشة المفاجأة (سونه بتحبك) - تم تأمين الظهور */
+        #surprise-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #600000, #000);
+            flex-direction: column; align-items: center; justify-content: center; z-index: 2000;
+        }
+        #surprise-screen h1 {
+            font-size: 4rem; color: #ff0000; text-shadow: 0 0 30px #fff;
+            margin-bottom: 30px; animation: pulse 1s infinite; font-family: 'Amiri', serif;
+            text-align: center; padding: 0 20px;
+        }
+
+        /* 3. الـ 6 سلايدات */
+        .section {
+            display: none; min-height: 100vh; width: 100%; padding: 40px 20px;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; box-sizing: border-box; z-index: 1000;
+            position: absolute; top: 0; left: 0; overflow-y: auto;
+        }
+        .active { display: flex; }
+        .romance-card {
+            background: rgba(255, 0, 0, 0.15); padding: 30px; border-radius: 25px;
+            border: 2px solid #ff0000; max-width: 500px; line-height: 2.1;
+            font-size: 1.3rem; text-align: justify; box-shadow: 0 0 25px rgba(255,0,0,0.5);
+        }
+        .next-arrow {
+            margin-top: 35px; font-size: 1.3rem; color: #fff;
+            cursor: pointer; background: #ff0000; padding: 12px 35px; border-radius: 50px;
+            font-weight: bold; animation: bounce 2s infinite; text-decoration: none;
+        }
+
+        /* القلوب الضخمة */
+        .big-heart {
+            position: fixed; top: -20%; color: #ff0000;
+            font-size: 80px; /* حجم ضخم جداً للقلب */
+            filter: drop-shadow(0 0 15px rgba(255,0,0,0.9));
+            animation: fall linear forwards; z-index: 2500;
+        }
+        @keyframes fall { to { transform: translateY(120vh) rotate(360deg); } }
+        @keyframes pulse { 0% {transform: scale(1);} 50% {transform: scale(1.2);} 100% {transform: scale(1);} }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-15px);} }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h1 style="color: #ff0000;">أهلاً يا "أبو يزن" ❤️</h1>
+        <p style="color: #ccc;">اكتب تاريخنا المميز..</p>
+        <input type="text" id="pass" class="input-box" placeholder="اليوم / الشهر">
+        <button class="btn-enter" onclick="check()">دخول</button>
+        <p id="err" style="color: #ff0000; display: none; margin-top: 15px;">مش ده التاريخ يا حبيبي 🧐</p>
+    </div>
+
+    <div id="surprise-screen">
+        <h1>سونه بتحبك أوي ❤️</h1>
+        <div class="next-arrow" onclick="startSlides()">إضغط هنا لدخول قلبي 👇</div>
+    </div>
+
+    <div id="s1" class="section">
+        <div class="romance-card">
+            <h2 style="color: #ff0000; text-align: center;">بداية 2026 معاك ❤️</h2>
+            يا أبو يزن، مكنتش أتخيل إن الأيام هتعدي بالسرعة دي وإحنا مع بعض. التاريخ اللي دخلت بيه ده هو أغلى أرقام في حياتي، لأنه اليوم اللي ربنا بعتلي فيه هدية من السما وهي "أنت". كل سنة وأنت السند اللي بتسند عليه.
+        </div>
+        <div class="next-arrow" onclick="go(2)">التالي 👇</div>
+    </div>
+
+    <div id="s2" class="section">
+        <div class="romance-card">
+            <h2 style="color: #ff0000; text-align: center;">أنت كل دنيتي 💍</h2>
+            أنت الشخص اللي مالي عليا حياتي يا أبو يزن، أنت الراجل اللي بفتخر بيه قدام الكل. أنت دنيتي اللي بجد، والحضن اللي برتاح فيه من كل تعب العالم. مفيش كلام في الدنيا يقدر يوصف ربع حبي ليك.
+        </div>
+        <div class="next-arrow" onclick="go(3)">التالي 👇</div>
+    </div>
+
+    <div id="s3" class="section">
+        <div class="romance-card">
+            <h2 style="color: #ff0000; text-align: center;">شكراً لوجودك ✨</h2>
+            شكراً لأنك بتستحمل جناني يا أبو يزن، شكراً لأنك كنت واقف جنبي في كل لحظة صعبة عدت عليا. أنت مش بس حبيبي، أنت صاحبي وأخويا وأهلي كلهم. وجودك هو الأمان اللي مخليني قادرة أكمل ومطمنة.
+        </div>
+        <div class="next-arrow" onclick="go(4)">التالي 👇</div>
+    </div>
+
+    <div id="s4" class="section">
+        <div class="romance-card">
+            <h2 style="color: #ff0000; text-align: center;">أمنيتي في 2026 🎆</h2>
+            أمنيتي الوحيدة في السنة دي وكل سنة يا أبو يزن، إننا نفضل مع بعض، وإيدنا في إيد بعض دايماً. مش عايزة من الدنيا غير إن ضحكتك متفارقش وشك، وإننا نحقق كل اللي حلمنا بيه سوا. أنت مستقبلي كله.
+        </div>
+        <div class="next-arrow" onclick="go(5)">التالي 👇</div>
+    </div>
+
+    <div id="s5" class="section">
+        <div class="romance-card">
+            عارف يا أبو يزن؟ أنا كل يوم بشكر ربنا إنك في حياتي.. أنت الشخص اللي بيخليني أحب الحياة وأحب نفسي. حبك ليا هو اللي مخليني شايفة الدنيا وردي. وعد مني إني هفضل جنبك لآخر يوم في عمري.
+        </div>
+        <div class="next-arrow" onclick="go(6)">آخر سلايد 👇</div>
+    </div>
+
+    <div id="s6" class="section">
+        <h1 style="color: #ff0000; font-size: 3.5rem;">بحبك للأبد ❤️</h1>
+        <div class="romance-card" style="text-align: center; border: 2px solid #ff0000;">
+            كل ثانية وأنت "أبو يزن".. <br>
+            كل سنة وأنت حبيبي الأول والأخير.. <br>
+            <b>2026 هتكون أحلى سنة عشان إحنا سوا.</b>
+        </div>
+        <p style="margin-top: 30px; font-weight: bold; font-size: 1.5rem; color: #ff0000;">بكل حب: سونه ❤️💍</p>
+    </div>
+
+    <script>
+        function check() {
+            const p = document.getElementById('pass').value.trim();
+            if(p === '22/11') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('surprise-screen').style.display = 'flex';
+                document.body.style.overflow = 'hidden'; // قفل السكرول في المفاجأة
+                startHearts(); // بدء القلوب الضخمة
+            } else { document.getElementById('err').style.display = 'block'; }
+        }
+
+        function startSlides() {
+            document.getElementById('surprise-screen').style.display = 'none';
+            document.getElementById('s1').classList.add('active');
+            document.body.style.overflow = 'auto'; // تفعيل السكرول للسلايدات
+        }
+
+        function go(n) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + n).classList.add('active');
+            document.getElementById('s' + n).scrollTop = 0;
+        }
+
+        function startHearts() {
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.innerHTML = '❤️'; h.classList.add('big-heart');
+                h.style.left = Math.random() * 1
